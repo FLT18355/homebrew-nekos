@@ -1,13 +1,13 @@
 class Omp < Formula
   desc "AI coding agent CLI (oh-my-pi)"
   homepage "https://github.com/can1357/oh-my-pi"
-  url "https://v4.gh-proxy.org/https://github.com/can1357/oh-my-pi/releases/download/v19.2.1/omp-linux-x64"
-  sha256 "e8b937f9bf023baa147bdd300ad5421af0a6ef8b1f350c47a9a93d5fca94feca"
+  url "https://v4.gh-proxy.org/https://github.com/can1357/oh-my-pi/releases/download/v19.3.0/omp-linux-x64"
+  sha256 "426c08121237d300912ae86359bc3d5c56feb52e0b8b2159d7ec782468faed96"
   license "MIT"
 
   if OS.linux? && Hardware::CPU.arm?
-    url "https://v4.gh-proxy.org/https://github.com/can1357/oh-my-pi/releases/download/v19.2.1/omp-linux-arm64"
-    sha256 "92d4cce4b14814f6b838aa86dcec6359f0cb089cbcc300e8463cbb5326991fe0"
+    url "https://v4.gh-proxy.org/https://github.com/can1357/oh-my-pi/releases/download/v19.3.0/omp-linux-arm64"
+    sha256 "4cd48a025a55673ea93d9d041697eed52d8805822a856b50b8e7d0261ed8a7a5"
   end
 
   def install
