@@ -16,12 +16,13 @@ class Omp < Formula
       odie "omp is only supported on Linux."
     end
     
-    # 直接用匹配到的文件名（因为加了 nounzip，名字一定会保持原样）
+    # 使用 Dir 配合通配符，无视 Homebrew 添加的 SHA 前缀
     if Hardware::CPU.arm?
-      bin.install "omp-linux-arm64" => "omp"
+      bin.install Dir["*omp-linux-arm64*"].first => "omp"
     else
-      bin.install "omp-linux-x64" => "omp"
+      bin.install Dir["*omp-linux-x64*"].first => "omp"
     end
+    
     chmod 0755, bin/"omp"
   end
 
