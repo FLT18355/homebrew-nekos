@@ -11,7 +11,9 @@ jobs:
   autobump:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      # 修复：checkout 最新大版本是 v4，不是 v7
+      - uses: actions/checkout@v4
+      
       - name: Update omp
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -30,14 +32,23 @@ jobs:
           PROXY="https://v4.gh-proxy.org/"
           BASE="https://github.com/can1357/oh-my-pi/releases/download/v${LATEST_VERSION}"
 
+          echo "下载并计算 SHA..."
           SHA_ARM=$(curl -sfL --retry 5 --retry-delay 2 "${PROXY}${BASE}/omp-linux-arm64" | sha256sum | awk '{print $1}')
           SHA_X64=$(curl -sfL --retry 5 --retry-delay 2 "${PROXY}${BASE}/omp-linux-x64" | sha256sum | awk '{print $1}')
 
-          # 只替换 URL 中的版本号；不要写 version 行（Homebrew 会从 URL 推断，显式 version 属于冗余）
+          # 安全检查：防止代理挂掉导致下载到空文件算出错误的 SHA
+          if [[ "${SHA_ARM}" == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" ]] || \
+             [[ "${SHA_X64}" == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" ]]; then
+            echo "❌ 错误：下载的文件为空 (代理可能失效或版本不存在)，终止更新。"
+            exit 1
+          fi
+
+          # 替换版本号 (URL 里的 v19.4.4 -> v新版本)
           sed -i -E "s/v[0-9]+\.[0-9]+\.[0-9]+/v${LATEST_VERSION}/g" Formula/omp.rb
 
-          sed -i "0,/sha256/s/sha256 \".*\"/sha256 \"${SHA_X64}\"/" Formula/omp.rb
-          sed -i "/omp-linux-arm64/,+1 s/sha256 \".*\"/sha256 \"${SHA_ARM}\"/" Formula/omp.rb
+          # 替换 SHA256 (基于当前 omp.rb 的格式)
+          sed -i "0,/sha256/s/sha256 \".*\"/sha256 \"${SHA_ARM}\"/" Formula/omp.rb
+          sed -i "/omp-linux-x64/,+1 s/sha256 \".*\"/sha256 \"${SHA_X64}\"/" Formula/omp.rb
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
