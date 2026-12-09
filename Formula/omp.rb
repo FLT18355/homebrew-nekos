@@ -15,17 +15,23 @@ class Omp < Formula
     if OS.mac?
       odie "omp is only supported on Linux."
     end
+
+    # 暴力搜索整个 staging 目录下的所有文件，找出那个真正的二进制大文件
+    # 既然它是单文件下载，Homebrew 怎么重命名的无所谓，我们找最大的那个文件
+    files = Dir["**/*"].select { |f| File.file?(f) }
     
-    if Hardware::CPU.arm?
-      bin.install "omp-linux-arm64" => "omp"
-    else
-      bin.install "omp-linux-x64" => "omp"
+    if files.empty?
+      raise "Could not find any files in staging: #{Dir['**/*'].inspect}"
     end
     
-    chmod 0755, bin/"omp"
+    # 按文件大小降序排列，下载的二进制肯定最大
+    largest_file = files.max_by { |f| File.size(f) }
+
+    # 直接把它安装成 omp
+    bin.install largest_file.to_s => "omp"
   end
 
-  test do
+  def test
     assert_path_exists bin/"omp"
   end
 end
