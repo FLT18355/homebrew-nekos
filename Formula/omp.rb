@@ -4,11 +4,11 @@ class Omp < Formula
   license "MIT"
 
   if OS.linux? && Hardware::CPU.arm?
-    url "https://v4.gh-proxy.org/https://github.com/can1357/oh-my-pi/releases/download/v19.4.10/omp-linux-arm64", using: :nounzip
-    sha256 "87facb00affa126b7e357272223ad080c835178f7ecdcd5bdd992b379d115bf2"
+    url "https://v4.gh-proxy.org/https://github.com/can1357/oh-my-pi/releases/download/v19.4.11/omp-linux-arm64", using: :nounzip
+    sha256 "ec7a53418562a4975026276d9c6750a81cf1cc2570071a5def56a0110afe6566"
   else
-    url "https://v4.gh-proxy.org/https://github.com/can1357/oh-my-pi/releases/download/v19.4.10/omp-linux-x64", using: :nounzip
-    sha256 "1c96e9e542a88e4aa71af4b4c2c74066956b96b348a951199bbb437f94c41c18"
+    url "https://v4.gh-proxy.org/https://github.com/can1357/oh-my-pi/releases/download/v19.4.11/omp-linux-x64", using: :nounzip
+    sha256 "677e13a5741fbb7b5485799f90e2c5493d3aec9cc22ccb98bd8fe81cdac344e7"
   end
 
   def install
