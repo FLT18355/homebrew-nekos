@@ -5,23 +5,23 @@ class Fresh < Formula
 
   on_macos do
     on_intel do
-      url "https://v4.gh-proxy.org/https://github.com/sinelaw/fresh/releases/download/v0.5.11/fresh-editor-x86_64-apple-darwin.tar.xz"
-      sha256 "8913a76994373d3886809972670b4e864025726f621f54aa95658c38fd15c246"
+      url "https://v4.gh-proxy.org/https://github.com/sinelaw/fresh/releases/download/v0.5.13/fresh-editor-x86_64-apple-darwin.tar.xz"
+      sha256 "d6fde84be3dd1d518d4178ec4a0f6ece4ef01de05d4c588101de7b608738912f"
     end
     on_arm do
-      url "https://v4.gh-proxy.org/https://github.com/sinelaw/fresh/releases/download/v0.5.11/fresh-editor-aarch64-apple-darwin.tar.xz"
-      sha256 "25e98007fdc390850ea9137bf6c2c9065cb961d839a397ff3af404885cb6e594"
+      url "https://v4.gh-proxy.org/https://github.com/sinelaw/fresh/releases/download/v0.5.13/fresh-editor-aarch64-apple-darwin.tar.xz"
+      sha256 "89a8929dda6c8cecf57f48f233339c35b06915232432720ed659ef28b9fae738"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://v4.gh-proxy.org/https://github.com/sinelaw/fresh/releases/download/v0.5.11/fresh-editor-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "d241a4380cc9e0b9f4361b6b1d1194c907f705ab00cedd156bd586e2c8263adc"
+      url "https://v4.gh-proxy.org/https://github.com/sinelaw/fresh/releases/download/v0.5.13/fresh-editor-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "2908aaf27ed8f388830f64d83b3172dc636018f6f2353f4e8bbd8ee0ce630975"
     end
     on_arm do
-      url "https://v4.gh-proxy.org/https://github.com/sinelaw/fresh/releases/download/v0.5.11/fresh-editor-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "3e61dd5fed040360b92c0d272728f8be97e0bdc6f02f392ca19640e9c1b8a6e8"
+      url "https://v4.gh-proxy.org/https://github.com/sinelaw/fresh/releases/download/v0.5.13/fresh-editor-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "b0040b2cf54bf77d225bc0fa319fb6459ed6d0ffcc4d1bd87354d55223ac73b0"
     end
   end
 
