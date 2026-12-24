@@ -1,13 +1,13 @@
 class Gtx < Formula
   desc "Terminal GitHub workbench built on ratatui and crossterm"
   homepage "https://github.com/FLT18355/gitx-tui"
-  url "https://v4.gh-proxy.org/https://github.com/FLT18355/gitx-tui/releases/download/v1.4.2/gxt-1.4.2-x86_64-unknown-linux-gnu.tar.gz"
-  sha256 "70b1a5b7d23b399b5dadf259b9ff6656bb0bffdee00e4f83eb26ba0c346bcf30"
+  url "https://v4.gh-proxy.org/https://github.com/FLT18355/gitx-tui/releases/download/v1.5.0/gxt-1.5.0-x86_64-unknown-linux-gnu.tar.gz"
+  sha256 "fc1fdd53eb9b812d256cbcbdaa02ea807968a5bf5d6087e3b239935f2f191b86"
   license "MIT"
 
   if OS.linux? && Hardware::CPU.arm?
-    url "https://v4.gh-proxy.org/https://github.com/FLT18355/gitx-tui/releases/download/v1.4.2/gxt-1.4.2-aarch64-unknown-linux-gnu.tar.gz"
-    sha256 "6f7efb11226923b91dca6bdd40a8062a726fe58d712828a63fe17d3011bd4cf5"
+    url "https://v4.gh-proxy.org/https://github.com/FLT18355/gitx-tui/releases/download/v1.5.0/gxt-1.5.0-aarch64-unknown-linux-gnu.tar.gz"
+    sha256 "70ad5e0d0f609df77fd5921918cba1f48696b04fc0245b17a96ecd39cd73ab9f"
   end
 
   def install
