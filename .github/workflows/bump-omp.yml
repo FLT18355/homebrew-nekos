@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # 修复：checkout 最新大版本是 v4，不是 v7
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Update omp
         env:
